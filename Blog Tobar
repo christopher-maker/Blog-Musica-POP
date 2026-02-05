@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Música POP</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: #f4f4f9;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #ff4ecd, #6a5cff);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    header h2 {
+      margin: 5px 0 0;
+      font-weight: normal;
+      opacity: 0.9;
+    }
+    .container {
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .search-box {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .search-box input {
+      width: 80%;
+      max-width: 500px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h3 {
+      margin: 0 0 5px;
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #666;
+    }
+    audio {
+      width: 100%;
+      outline: none;
+    }
+    footer {
+      margin-top: 40px;
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Blog Música POP</h1>
+    <h2>BY Chris</h2>
+  </header>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar música pop por artista, canción o año..." />
+    </div>
+
+    <div class="music-grid" id="musicGrid">
+      <div class="card" data-info="michael jackson 1982 thriller">
+        <h3>Thriller</h3>
+        <p>Michael Jackson · 1982</p>
+      </div>
+
+      <div class="card" data-info="madonna 1984 like a virgin">
+        <h3>Like a Virgin</h3>
+        <p>Madonna · 1984</p>
+      </div>
+
+      <div class="card" data-info="taylor swift 2014 shake it off">
+        <h3>Shake It Off</h3>
+        <p>Taylor Swift · 2014</p>
+      </div>
+
+      <div class="card" data-info="dua lipa 2020 levitating">
+        <h3>Levitating</h3>
+        <p>Dua Lipa · 2020</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 · Blog Música POP · BY Chris
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
+
+    searchInput.addEventListener('keyup', () => {
+      const value = searchInput.value.toLowerCase();
+      cards.forEach(card => {
+        const info = card.getAttribute('data-info');
+        card.style.display = info.includes(value) ? 'block' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
